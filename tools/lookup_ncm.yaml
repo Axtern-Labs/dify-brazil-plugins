@@ -1,0 +1,48 @@
+identity:
+  name: lookup_ncm
+  author: axternlabs
+  label:
+    en_US: Look up NCM
+    pt_BR: Consultar NCM
+description:
+  human:
+    en_US: Get an NCM code description or search NCM codes by description.
+    pt_BR: Obtém a descrição de um NCM ou busca NCMs por descrição.
+  llm: Mercosur Common Nomenclature (NCM) lookup. Use code for an exact 8-digit NCM (dots ignored) or query to search by product description in Portuguese (e.g. 'café', 'reatores'). Returns code, description, validity dates and legal act. Search results may include headings with fewer digits.
+parameters:
+- name: code
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: NCM code
+    pt_BR: Código NCM
+  human_description:
+    en_US: 8-digit NCM, e.g. 8504.10.00
+    pt_BR: 'NCM de 8 dígitos, ex.: 8504.10.00'
+  llm_description: Exact 8-digit NCM code.
+- name: query
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Description
+    pt_BR: Descrição
+  human_description:
+    en_US: Text to search, in Portuguese
+    pt_BR: Texto para buscar
+  llm_description: Product description to search, preferably in Portuguese.
+output_schema:
+  type: object
+  properties:
+    found:
+      type: boolean
+    count:
+      type: integer
+    items:
+      type: array
+      items:
+        type: object
+extra:
+  python:
+    source: tools/lookup_ncm.py

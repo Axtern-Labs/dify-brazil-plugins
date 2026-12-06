@@ -1,0 +1,48 @@
+identity:
+  name: list_holidays
+  author: axternlabs
+  label:
+    en_US: List national holidays
+    pt_BR: Listar feriados nacionais
+description:
+  human:
+    en_US: List Brazilian national holidays for a year (optionally a month).
+    pt_BR: Lista os feriados nacionais de um ano (opcionalmente de um mês).
+  llm: List Brazilian NATIONAL holidays for a given year, optionally filtered by month. State and municipal holidays are not included.
+parameters:
+- name: year
+  type: number
+  required: true
+  form: llm
+  label:
+    en_US: Year
+    pt_BR: Ano
+  human_description:
+    en_US: Year, e.g. 2027
+    pt_BR: 'Ano, ex.: 2027'
+  llm_description: Four-digit year.
+- name: month
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Month
+    pt_BR: Mês
+  human_description:
+    en_US: Optional month (1-12)
+    pt_BR: Mês opcional (1-12)
+  llm_description: Optional month number from 1 to 12.
+output_schema:
+  type: object
+  properties:
+    year:
+      type: integer
+    count:
+      type: integer
+    holidays:
+      type: array
+      items:
+        type: object
+extra:
+  python:
+    source: tools/list_holidays.py

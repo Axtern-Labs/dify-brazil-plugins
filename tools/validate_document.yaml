@@ -1,0 +1,39 @@
+identity:
+  name: validate_document
+  author: axternlabs
+  label:
+    en_US: Validate CPF/CNPJ
+    pt_BR: Validar CPF/CNPJ
+description:
+  human:
+    en_US: Check whether a CPF or CNPJ is well-formed (check digits). Works offline.
+    pt_BR: Verifica se um CPF ou CNPJ é bem formado (dígitos verificadores). Funciona offline.
+  llm: 'Validate the check digits of a Brazilian CPF (11 digits) or CNPJ (14 characters, numeric or the alphanumeric format in force since July 2026). Offline: it does not tell whether the document is registered or active — use lookup_cnpj for that. Returns valid, type, normalized and formatted values.'
+parameters:
+- name: document
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: CPF or CNPJ
+    pt_BR: CPF ou CNPJ
+  human_description:
+    en_US: Document to validate
+    pt_BR: Documento a validar
+  llm_description: CPF or CNPJ, with or without punctuation.
+output_schema:
+  type: object
+  properties:
+    valid:
+      type: boolean
+    type:
+      type: string
+    normalized:
+      type: string
+    formatted:
+      type: string
+    reason:
+      type: string
+extra:
+  python:
+    source: tools/validate_document.py

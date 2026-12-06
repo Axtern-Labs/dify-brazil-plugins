@@ -1,0 +1,86 @@
+identity:
+  name: lookup_cnpj
+  author: axternlabs
+  label:
+    en_US: Look up CNPJ
+    pt_BR: Consultar CNPJ
+description:
+  human:
+    en_US: Get company registration data (Receita Federal) for a CNPJ.
+    pt_BR: Obtém os dados cadastrais (Receita Federal) de um CNPJ.
+  llm: Look up a Brazilian company by CNPJ (14 characters; numeric or the new alphanumeric format; punctuation ignored). Returns legal and trade name, registration status (e.g. ATIVA, BAIXADA), opening date, main and secondary activities (CNAE), address, phones, e-mail, size, Simples Nacional/MEI flags. Use it to verify or enrich a company before onboarding, invoicing or shipping.
+parameters:
+- name: cnpj
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: CNPJ
+    pt_BR: CNPJ
+  human_description:
+    en_US: Company CNPJ, e.g. 00.000.000/0001-91
+    pt_BR: 'CNPJ da empresa, ex.: 00.000.000/0001-91'
+  llm_description: The 14-character CNPJ; punctuation is ignored.
+- name: include_partners
+  type: boolean
+  required: false
+  form: form
+  label:
+    en_US: Include partners (QSA)
+    pt_BR: Incluir sócios (QSA)
+  human_description:
+    en_US: Also return partner names and roles. Off by default because it is personal data.
+    pt_BR: Também retorna nomes e qualificações dos sócios. Desligado por padrão por ser dado pessoal.
+  default: false
+output_schema:
+  type: object
+  properties:
+    found:
+      type: boolean
+    cnpj:
+      type: string
+    legal_name:
+      type: string
+    trade_name:
+      type: string
+    branch_type:
+      type: string
+    status:
+      type: string
+    status_date:
+      type: string
+    status_reason:
+      type: string
+    opening_date:
+      type: string
+    legal_nature:
+      type: string
+    company_size:
+      type: string
+    share_capital:
+      type: number
+    main_activity:
+      type: object
+    secondary_activities:
+      type: array
+      items:
+        type: object
+    address:
+      type: object
+    phones:
+      type: array
+      items:
+        type: string
+    email:
+      type: string
+    simples_nacional:
+      type: boolean
+    mei:
+      type: boolean
+    partners:
+      type: array
+      items:
+        type: object
+extra:
+  python:
+    source: tools/lookup_cnpj.py

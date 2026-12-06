@@ -1,0 +1,20 @@
+# Not shipped in the .difypkg
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+tests/
+.git/
+.idea/
+.vscode/
+.DS_Store
+*.difypkg
+pyproject.toml
+uv.lock
+TESTE_LOCAL.md

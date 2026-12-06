@@ -1,0 +1,48 @@
+identity:
+  name: lookup_bank
+  author: axternlabs
+  label:
+    en_US: Look up bank
+    pt_BR: Consultar banco
+description:
+  human:
+    en_US: Find a Brazilian bank by code (COMPE) or name.
+    pt_BR: Encontra um banco pelo código (COMPE) ou nome.
+  llm: Find Brazilian banks and payment institutions. Use code for the numeric COMPE code (e.g. 1 = Banco do Brasil, 341 = Itaú) or query to search by name or ISPB. Returns code, ISPB, short and full name.
+parameters:
+- name: code
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Bank code
+    pt_BR: Código do banco
+  human_description:
+    en_US: Numeric bank code, e.g. 341
+    pt_BR: 'Código numérico, ex.: 341'
+  llm_description: Numeric COMPE bank code.
+- name: query
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Name
+    pt_BR: Nome
+  human_description:
+    en_US: Bank name to search, e.g. Nubank
+    pt_BR: 'Nome do banco, ex.: Nubank'
+  llm_description: Part of the bank name, or an 8-digit ISPB.
+output_schema:
+  type: object
+  properties:
+    found:
+      type: boolean
+    count:
+      type: integer
+    banks:
+      type: array
+      items:
+        type: object
+extra:
+  python:
+    source: tools/lookup_bank.py

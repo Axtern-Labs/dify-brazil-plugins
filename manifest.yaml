@@ -1,0 +1,38 @@
+version: 0.1.0
+type: plugin
+author: axternlabs
+name: brazil_data
+label:
+  en_US: Brazil Data
+  pt_BR: Dados do Brasil
+description:
+  en_US: Brazilian public data for agents and workflows — CNPJ companies, CEP addresses, national holidays and business days, banks, NCM codes and CPF/CNPJ validation.
+  pt_BR: Dados públicos brasileiros para agentes e workflows — empresas por CNPJ, endereços por CEP, feriados nacionais e dias úteis, bancos, códigos NCM e validação de CPF/CNPJ.
+icon: icon.svg
+tags:
+  - business
+  - search
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/brazil_data.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.7.0
+created_at: "2026-12-06T00:00:00Z"
+privacy: PRIVACY.md
+repo: https://github.com/axternlabs/dify-brazil-plugins
+contact: plugins@axternlabs.com
+verified: false
+network:
+  domains:
+    - brasilapi.com.br

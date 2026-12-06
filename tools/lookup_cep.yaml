@@ -1,0 +1,47 @@
+identity:
+  name: lookup_cep
+  author: axternlabs
+  label:
+    en_US: Look up CEP
+    pt_BR: Consultar CEP
+description:
+  human:
+    en_US: Get the address for a Brazilian postal code (CEP).
+    pt_BR: Obtém o endereço de um CEP.
+  llm: Look up a Brazilian postal code (CEP, 8 digits, with or without hyphen) and return state (UF), city, neighborhood, street, IBGE city code and, when available, latitude/longitude. Returns found=false if the CEP does not exist.
+parameters:
+- name: cep
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: CEP
+    pt_BR: CEP
+  human_description:
+    en_US: Postal code, e.g. 89010-025
+    pt_BR: 'CEP, ex.: 89010-025'
+  llm_description: Brazilian postal code with 8 digits; punctuation is ignored.
+output_schema:
+  type: object
+  properties:
+    found:
+      type: boolean
+    cep:
+      type: string
+    state:
+      type: string
+    city:
+      type: string
+    neighborhood:
+      type: string
+    street:
+      type: string
+    ibge_city_code:
+      type: string
+    latitude:
+      type: number
+    longitude:
+      type: number
+extra:
+  python:
+    source: tools/lookup_cep.py

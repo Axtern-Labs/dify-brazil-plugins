@@ -1,0 +1,24 @@
+identity:
+  author: axternlabs
+  name: brazil_data
+  label:
+    en_US: Brazil Data
+    pt_BR: Dados do Brasil
+  description:
+    en_US: 'Brazilian public data: CNPJ, CEP, holidays, business days, banks, NCM and CPF/CNPJ validation.'
+    pt_BR: 'Dados públicos brasileiros: CNPJ, CEP, feriados, dias úteis, bancos, NCM e validação de CPF/CNPJ.'
+  icon: icon.svg
+  tags:
+  - business
+  - search
+tools:
+- tools/lookup_cnpj.yaml
+- tools/lookup_cep.yaml
+- tools/list_holidays.yaml
+- tools/business_days.yaml
+- tools/lookup_bank.yaml
+- tools/lookup_ncm.yaml
+- tools/validate_document.yaml
+extra:
+  python:
+    source: provider/brazil_data.py
