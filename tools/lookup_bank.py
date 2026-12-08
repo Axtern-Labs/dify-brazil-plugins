@@ -1,11 +1,12 @@
 from collections.abc import Generator
-from typing import Any
+import re
 import unicodedata
+from typing import Any
 
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from brazil.client import get_json
+from brazil.client import dicts, get_json
 from brazil.emit import emit
 
 MAX_RESULTS = 10
@@ -33,12 +34,12 @@ class LookupBankTool(Tool):
             raise ValueError("Provide a bank code (e.g. 341) or a name to search (e.g. Itau).")
 
         if code:
-            if not code.isdigit():
-                raise ValueError("code must be the numeric bank code (COMPE), e.g. 1, 237, 341.")
-            data = get_json(f"banks/v1/{int(code)}")
+            if not re.fullmatch(r"0*[0-9]{1,3}", code):
+                raise ValueError("code must be the numeric bank code (COMPE, up to 3 digits), e.g. 1, 237, 341.")
+            data = get_json(f"banks/v1/{int(code)}", expect=dict)
             banks = [_bank(data)] if data else []
         else:
-            all_banks = get_json("banks/v1") or []
+            all_banks = dicts(get_json("banks/v1", expect=list))
             q = _fold(query)
             banks = [
                 _bank(b)

@@ -12,8 +12,8 @@ Tudo aqui roda na sua máquina. Nada é publicado: sem push, sem PR, sem Marketp
 cd brazil_data
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt pytest "responses>=0.25,<1"
-pytest            # 36 testes com a BrasilAPI mockada
-pytest -m live    # 6 smoke tests contra a BrasilAPI real
+pytest            # 74 testes com a BrasilAPI mockada
+pytest -m live    # 7 smoke tests contra a BrasilAPI real
 ```
 
 ## 2. Subir o Dify local (Community Edition via Docker)

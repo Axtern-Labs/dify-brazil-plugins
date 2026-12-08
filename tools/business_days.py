@@ -5,7 +5,7 @@ from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
 from brazil.emit import emit
-from brazil.holidays import HolidayCalendar, add_business_days, count_business_days, parse_date
+from brazil.holidays import HolidayCalendar, add_business_days, count_business_days, parse_date, parse_int
 
 MAX_SPAN_DAYS = 3660  # ~10 years, keeps the number of holiday lookups bounded
 
@@ -35,10 +35,7 @@ class BusinessDaysTool(Tool):
                 "holidays_in_range": holidays,
             }
         else:
-            try:
-                days = int(float(add_raw))
-            except (TypeError, ValueError) as exc:
-                raise ValueError("add_days must be an integer.") from exc
+            days = parse_int(add_raw, "add_days")
             if abs(days) > 2500:
                 raise ValueError("add_days must be between -2500 and 2500.")
             target, holidays = add_business_days(cal, start, days)

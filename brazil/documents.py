@@ -22,7 +22,8 @@ def normalize(value: str) -> str:
 
 
 def only_digits(value: str) -> str:
-    return re.sub(r"\D", "", str(value or ""))
+    """Keep ASCII 0-9 only (\\D would also keep Arabic-Indic, full-width and other Unicode digits)."""
+    return re.sub(r"[^0-9]", "", str(value or ""))
 
 
 def _mod11(values: list[int], weights: tuple[int, ...]) -> int:

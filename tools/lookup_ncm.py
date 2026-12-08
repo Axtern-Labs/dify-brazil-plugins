@@ -4,7 +4,7 @@ from typing import Any
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from brazil.client import get_json
+from brazil.client import dicts, get_json
 from brazil.documents import only_digits
 from brazil.emit import emit
 
@@ -33,9 +33,9 @@ class LookupNcmTool(Tool):
         if code:
             if len(code) != 8:
                 raise ValueError("NCM code must have 8 digits (e.g. 8504.10.00). Use query to search by description.")
-            data = get_json(f"ncm/v1/{code}")
+            data = get_json(f"ncm/v1/{code}", expect=dict)
             items = [_item(data)] if data else []
         else:
-            data = get_json("ncm/v1", params={"search": query}) or []
-            items = [_item(n) for n in data][:MAX_RESULTS]
+            data = get_json("ncm/v1", params={"search": query}, expect=list)
+            items = [_item(n) for n in dicts(data)][:MAX_RESULTS]
         yield from emit(self, {"found": bool(items), "count": len(items), "items": items})

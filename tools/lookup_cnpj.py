@@ -4,7 +4,7 @@ from typing import Any
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from brazil.client import get_json
+from brazil.client import dicts, get_json
 from brazil.documents import check_document
 from brazil.emit import emit
 
@@ -21,7 +21,7 @@ class LookupCnpjTool(Tool):
             raise ValueError(f"Invalid CNPJ: {doc.reason}")
         include_partners = bool(tool_parameters.get("include_partners", False))
 
-        data = get_json(f"cnpj/v1/{doc.normalized}")
+        data = get_json(f"cnpj/v1/{doc.normalized}", expect=dict)
         if data is None:
             yield from emit(self, {"found": False, "cnpj": doc.formatted})
             return
@@ -45,7 +45,7 @@ class LookupCnpjTool(Tool):
             },
             "secondary_activities": [
                 {"code": str(a.get("codigo") or ""), "description": a.get("descricao")}
-                for a in (data.get("cnaes_secundarios") or [])
+                for a in dicts(data.get("cnaes_secundarios"))
                 if a.get("codigo")
             ],
             "address": {
@@ -73,6 +73,6 @@ class LookupCnpjTool(Tool):
                     "entry_date": p.get("data_entrada_sociedade"),
                     "age_range": p.get("faixa_etaria"),
                 }
-                for p in (data.get("qsa") or [])
+                for p in dicts(data.get("qsa"))
             ]
         yield from emit(self, result)
