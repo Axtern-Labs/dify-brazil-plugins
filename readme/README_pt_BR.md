@@ -28,6 +28,8 @@ Dados públicos brasileiros para agentes e workflows do Dify: consulta de empres
 
 O plugin faz chamadas HTTPS para a [BrasilAPI](https://brasilapi.com.br) (`brasilapi.com.br`). `validate_document` funciona offline.
 
+**Uso justo:** a BrasilAPI pede que o volume de consultas tenha a natureza de uma pessoa real buscando um dado específico e que seus dados não sejam coletados por "crawling" automatizado ([termos de uso da BrasilAPI](https://github.com/BrasilAPI/BrasilAPI#termos-de-uso)). Use estas ferramentas para consultas pontuais em agentes e workflows, não para processamento em massa, como percorrer milhares de CNPJs ou CEPs.
+
 ## Observações
 
 - Feriados e dias úteis consideram apenas feriados **nacionais**.
@@ -41,3 +43,7 @@ Os dados informados (CNPJ, CEP, termos de busca) são enviados à BrasilAPI para
 
 - Repositório: https://github.com/axternlabs/dify-brazil-plugins
 - Suporte: plugins@axternlabs.com
+
+## Licença
+
+Licenciado sob a [Apache License 2.0](../LICENSE).
