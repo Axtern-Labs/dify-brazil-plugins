@@ -24,6 +24,8 @@ from typing import Any
 
 import requests
 
+from brazil.sanitize import clean_text
+
 BASE_URL = "https://brasilapi.com.br/api"
 CONNECT_TIMEOUT = 5.0  # seconds
 READ_TIMEOUT = 20.0  # seconds, per socket read
@@ -123,5 +125,5 @@ def _message(body: bytes) -> str:
     except ValueError:
         return ""
     if isinstance(data, dict):
-        return str(data.get("message") or "")[:300]
+        return clean_text(str(data.get("message") or ""), limit=300)
     return ""

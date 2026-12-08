@@ -12,7 +12,7 @@ Tudo aqui roda na sua máquina. Nada é publicado: sem push, sem PR, sem Marketp
 cd brazil_data
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt pytest "responses>=0.25,<1"
-pytest            # 74 testes com a BrasilAPI mockada
+pytest            # 88 testes com a BrasilAPI mockada
 pytest -m live    # 7 smoke tests contra a BrasilAPI real
 ```
 
