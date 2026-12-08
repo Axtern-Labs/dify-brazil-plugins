@@ -43,7 +43,7 @@ Inputs (CNPJ, CEP, search terms) are sent to BrasilAPI to perform lookups. Nothi
 
 ## Source and support
 
-- Source repository: https://github.com/axternlabs/dify-brazil-plugins
+- Source repository: https://github.com/Axtern-Labs/dify-brazil-plugins
 - Support: plugins@axternlabs.com
 - Maintained by [Axtern Labs](https://axternlabs.com)
 

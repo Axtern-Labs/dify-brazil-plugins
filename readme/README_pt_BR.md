@@ -41,7 +41,7 @@ Os dados informados (CNPJ, CEP, termos de busca) são enviados à BrasilAPI para
 
 ## Código e suporte
 
-- Repositório: https://github.com/axternlabs/dify-brazil-plugins
+- Repositório: https://github.com/Axtern-Labs/dify-brazil-plugins
 - Suporte: plugins@axternlabs.com
 
 ## Licença

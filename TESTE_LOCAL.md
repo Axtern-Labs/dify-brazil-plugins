@@ -76,5 +76,5 @@ python3 ~/dify-marketplace-toolkit/validator/validate-difypkg.py ./brazil_data.d
 Espere 1 aviso informativo de domínio detectado (`brasilapi.com.br`, que está declarado) e nenhum erro.
 
 ## Placeholders a trocar antes de publicar
-- `repo` e `contact` no `manifest.yaml`, README e PRIVACY (`axternlabs/dify-brazil-plugins`, `plugins@axternlabs.com`)
+- `repo` e `contact` no `manifest.yaml`, README e PRIVACY (`Axtern-Labs/dify-brazil-plugins`, `plugins@axternlabs.com`)
 - Ícone (`_assets/icon.svg` é provisório)
