@@ -73,6 +73,19 @@ def test_lookup_cnpj_partners_only_when_enabled(run):
     assert "cnpj_cpf_do_socio" not in str(payload)
 
 
+@responses.activate
+def test_lookup_cnpj_alphanumeric_uppercases_before_calling_api(run):
+    # Only the upper-case URL is mocked: a lower-case request would raise ConnectionError.
+    body = {**CNPJ_BODY, "cnpj": "00000000E08G12", "descricao_identificador_matriz_filial": "FILIAL"}
+    responses.get(f"{BASE_URL}/cnpj/v1/00000000E08G12", json=body)
+    payload, variables = run(LookupCnpjTool, {"cnpj": "00.000.000/e08g-12"})
+    assert payload["found"] is True
+    assert payload["cnpj"] == "00.000.000/E08G-12"
+    assert payload["branch_type"] == "FILIAL"
+    assert variables["cnpj"] == "00.000.000/E08G-12"
+    assert len(responses.calls) == 1
+
+
 def test_lookup_cnpj_rejects_invalid_before_calling_api(run):
     # no responses mock registered: any HTTP call would raise ConnectionError
     with pytest.raises(ValueError, match="Invalid CNPJ"):

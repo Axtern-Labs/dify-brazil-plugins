@@ -21,6 +21,12 @@ def test_live_cnpj_alphanumeric(run):
     assert payload["found"] and payload["cnpj"] == "00.000.000/E08G-12"
 
 
+def test_live_cnpj_alphanumeric_lowercase(run):
+    # BrasilAPI is case-sensitive (lowercase -> 404); the tool must upper-case before calling it.
+    payload, _ = run(LookupCnpjTool, {"cnpj": "00.000.000/e08g-12"})
+    assert payload["found"] and payload["cnpj"] == "00.000.000/E08G-12"
+
+
 def test_live_cep(run):
     payload, _ = run(LookupCepTool, {"cep": "89010-025"})
     assert payload["city"] == "Blumenau" and payload["state"] == "SC"
