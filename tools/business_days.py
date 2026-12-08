@@ -5,14 +5,23 @@ from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
 from brazil.emit import emit
-from brazil.holidays import HolidayCalendar, add_business_days, count_business_days, parse_date, parse_int
+from brazil.holidays import (
+    HolidayCalendar,
+    add_business_days,
+    count_business_days,
+    parse_date,
+    parse_int,
+    today_in_brazil,
+)
 
 MAX_SPAN_DAYS = 3660  # ~10 years, keeps the number of holiday lookups bounded
 
 
 class BusinessDaysTool(Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
-        start = parse_date(tool_parameters.get("start_date", ""), "start_date")
+        start_raw = tool_parameters.get("start_date")
+        start_is_today = start_raw in (None, "")
+        start = today_in_brazil() if start_is_today else parse_date(start_raw, "start_date")
         end_raw = tool_parameters.get("end_date")
         add_raw = tool_parameters.get("add_days")
         has_end = end_raw not in (None, "")
@@ -47,5 +56,7 @@ class BusinessDaysTool(Tool):
                 "result_date": target.isoformat(),
                 "holidays_in_range": holidays,
             }
-        result["note"] = "Weekends and Brazilian national holidays are excluded; state and municipal holidays are not."
+        result["note"] = "Weekends and Brazilian national holidays are excluded; state and municipal holidays are not." + (
+            " start_date was not given, so today's date in Brasília time was used." if start_is_today else ""
+        )
         yield from emit(self, result)

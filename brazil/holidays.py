@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import math
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 from brazil.client import BrasilApiError, dicts, get_json
+
+# Brasília time (America/Sao_Paulo) has been a fixed UTC-3 since DST was abolished in 2019.
+# A fixed offset avoids depending on the tz database being present in the plugin runtime.
+BRASILIA_TZ = timezone(timedelta(hours=-3), "BRT")
 
 MIN_YEAR = 1900
 MAX_YEAR = 2199
@@ -61,6 +65,11 @@ class HolidayCalendar:
 
     def is_business_day(self, d: date) -> bool:
         return d.weekday() < 5 and self.holiday_name(d) is None
+
+
+def today_in_brazil(now: datetime | None = None) -> date:
+    """Today's date in Brasília time (the model does not know the current date)."""
+    return (now or datetime.now(timezone.utc)).astimezone(BRASILIA_TZ).date()
 
 
 def parse_date(value: str, field: str) -> date:

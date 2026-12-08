@@ -192,3 +192,41 @@ def test_lookup_ncm_by_code_and_search(run):
     payload, _ = run(LookupNcmTool, {"query": "reatores"})
     assert payload["count"] == 1
     assert responses.calls[-1].request.url.endswith("search=reatores")
+
+
+@responses.activate
+def test_business_days_without_start_date_uses_today_in_brazil(run, monkeypatch):
+    import tools.business_days as bd
+    from datetime import date
+
+    monkeypatch.setattr(bd, "today_in_brazil", lambda: date(2026, 12, 18))
+    responses.get(f"{BASE_URL}/feriados/v1/2026", json=HOLIDAYS_2026)
+    payload, _ = run(BusinessDaysTool, {"add_days": 5})
+    assert payload["start_date"] == "2026-12-18" and payload["result_date"] == "2026-12-28"
+    assert "today's date in Brasília time was used" in payload["note"]
+
+
+def test_today_in_brazil_is_utc_minus_3():
+    from datetime import datetime, timezone
+
+    from brazil.holidays import today_in_brazil
+
+    # 02:00 UTC on 9 Dec is still 23:00 on 8 Dec in Brasília
+    assert str(today_in_brazil(datetime(2026, 12, 9, 2, 0, tzinfo=timezone.utc))) == "2026-12-08"
+    assert str(today_in_brazil(datetime(2026, 12, 9, 3, 0, tzinfo=timezone.utc))) == "2026-12-09"
+
+
+BANKS = [
+    {"ispb": "36113876", "name": "TRINUS CAPITAL DTVM", "code": 360, "fullName": "TRINUS CAPITAL DTVM"},
+    {"ispb": "18236120", "name": "NU PAGAMENTOS - IP", "code": 260, "fullName": "NU PAGAMENTOS S.A. - INSTITUIÇÃO DE PAGAMENTO"},
+    {"ispb": "60746948", "name": "BCO BRADESCO S.A.", "code": 237, "fullName": "Banco Bradesco S.A."},
+    {"ispb": "07207996", "name": "BCO BRADESCO FINANC. S.A.", "code": 394, "fullName": "Banco Bradesco Financiamentos S.A."},
+]
+
+
+@responses.activate
+@pytest.mark.parametrize("query, codes", [("Nubank", [260]), ("  NU BANK ", [260]), ("next", [237]), ("bradesco", [237, 394])])
+def test_lookup_bank_brand_aliases(run, query, codes):
+    responses.get(f"{BASE_URL}/banks/v1", json=BANKS)
+    payload, _ = run(LookupBankTool, {"query": query})
+    assert [b["code"] for b in payload["banks"]] == codes

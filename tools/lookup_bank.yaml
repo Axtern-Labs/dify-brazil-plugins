@@ -31,7 +31,7 @@ parameters:
   human_description:
     en_US: Bank name to search, e.g. Nubank
     pt_BR: 'Nome do banco, ex.: Nubank'
-  llm_description: Part of the bank name, or an 8-digit ISPB.
+  llm_description: Bank name or brand (e.g. Nubank, Itaú, Caixa, Inter), part of the registered name, or an 8-digit ISPB.
 output_schema:
   type: object
   properties:

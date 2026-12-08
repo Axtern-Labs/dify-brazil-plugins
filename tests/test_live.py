@@ -45,3 +45,13 @@ def test_live_bank(run):
 def test_live_ncm_search(run):
     payload, _ = run(LookupNcmTool, {"query": "café"})
     assert payload["found"]
+
+
+def test_live_bank_brand_alias(run):
+    payload, _ = run(LookupBankTool, {"query": "Nubank"})
+    assert payload["found"] and payload["banks"][0]["code"] == 260
+
+
+def test_live_business_days_defaults_to_today(run):
+    payload, _ = run(BusinessDaysTool, {"add_days": 10})
+    assert payload["start_date"] and payload["result_date"] > payload["start_date"]

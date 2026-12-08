@@ -11,10 +11,38 @@ from brazil.emit import emit
 
 MAX_RESULTS = 10
 
+# Brands whose everyday name does not appear in the registered (Banco Central) name,
+# mapped to a term that does. Keys and values are accent-folded and lower-case.
+BRAND_ALIASES = {
+    "nubank": "nu pagamentos",
+    "nu bank": "nu pagamentos",
+    "pagbank": "pagseguro",
+    "pag bank": "pagseguro",
+    "banrisul": "estado do rio grande do sul",
+    "next": "bco bradesco s.a.",
+    "bb": "banco do brasil",
+    "cef": "caixa economica federal",
+    "mercadopago": "mercado pago",
+}
+
 
 def _fold(text: Any) -> str:
     text = unicodedata.normalize("NFKD", str(text or ""))
     return "".join(c for c in text if not unicodedata.combining(c)).lower()
+
+
+def _matches(b: dict, term: str) -> bool:
+    return term in _fold(b.get("name")) or term in _fold(b.get("fullName")) or term == str(b.get("ispb"))
+
+
+def search_banks(all_banks: list[dict], query: str) -> list[dict]:
+    """Banks matching the query; a known brand alias is searched first, then the query itself."""
+    q = _fold(query).strip()
+    terms = [BRAND_ALIASES[q], q] if q in BRAND_ALIASES else [q]
+    found: list[dict] = []
+    for term in terms:
+        found += [b for b in all_banks if _matches(b, term) and b not in found]
+    return found[:MAX_RESULTS]
 
 
 def _bank(b: dict) -> dict:
@@ -40,10 +68,5 @@ class LookupBankTool(Tool):
             banks = [_bank(data)] if data else []
         else:
             all_banks = dicts(get_json("banks/v1", expect=list))
-            q = _fold(query)
-            banks = [
-                _bank(b)
-                for b in all_banks
-                if q in _fold(b.get("name")) or q in _fold(b.get("fullName")) or q == str(b.get("ispb"))
-            ][:MAX_RESULTS]
+            banks = [_bank(b) for b in search_banks(all_banks, query)]
         yield from emit(self, {"found": bool(banks), "count": len(banks), "banks": banks})

@@ -8,19 +8,19 @@ description:
   human:
     en_US: Count business days between two dates, or add business days to a date.
     pt_BR: Conta dias úteis entre duas datas ou soma dias úteis a uma data.
-  llm: Brazilian business-day calculator (excludes weekends and national holidays; not state/municipal ones). Either count business days between start_date (exclusive) and end_date (inclusive), OR add add_days business days to start_date to get a due date (negative goes backwards). Provide exactly one of end_date or add_days. Dates are YYYY-MM-DD.
+  llm: Brazilian business-day calculator (excludes weekends and national holidays; not state/municipal ones). Either count business days between start_date (exclusive) and end_date (inclusive), OR add add_days business days to start_date to get a due date (negative goes backwards). Provide exactly one of end_date or add_days. Dates are YYYY-MM-DD. For anything relative to today (e.g. 'due in 10 business days'), leave start_date empty; the tool uses today's date in Brasília time. Never guess today's date.
 parameters:
 - name: start_date
   type: string
-  required: true
+  required: false
   form: llm
   label:
     en_US: Start date
     pt_BR: Data inicial
   human_description:
-    en_US: Start date (YYYY-MM-DD)
-    pt_BR: Data inicial (AAAA-MM-DD)
-  llm_description: Start date in YYYY-MM-DD format.
+    en_US: Start date (YYYY-MM-DD). Leave empty to use today (Brasília time).
+    pt_BR: Data inicial (AAAA-MM-DD). Deixe vazio para usar a data de hoje (horário de Brasília).
+  llm_description: Start date in YYYY-MM-DD format. Leave empty to use today's date in Brasília time; never guess today's date.
 - name: end_date
   type: string
   required: false
